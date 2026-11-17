@@ -1,11 +1,13 @@
 """
 Tests of the dated DEMs (`gungnir.dems`) that need no network: the names of the tiles of both
-OGGM versions, the files of a tile, the dates, and the acquisition map of a tile.
+OGGM versions, the files of a tile, the dates (helpers of `gungnir.dates`), and the
+acquisition map of a tile.
 """
 
 from datetime import datetime
 
 from gungnir import dems
+from gungnir.dates import decimal_year
 
 TILE = "Copernicus_DSM_30_N46_00_E008_00"
 
@@ -32,8 +34,8 @@ def test_files_of_a_tile():
 
 
 def test_dates():
-    assert abs(dems.decimal_year(datetime(2000, 1, 1)) - 2000.0) < 1e-12
-    assert abs(dems.decimal_year(datetime(2001, 7, 2, 12)) - 2001.5) < 1e-3
+    assert abs(decimal_year(datetime(2000, 1, 1)) - 2000.0) < 1e-12
+    assert abs(decimal_year(datetime(2001, 7, 2, 12)) - 2001.5) < 1e-3
     # The SRTM mission, 11 to 22 February 2000
     assert 2000.10 < dems.nasadem_date < 2000.15
 

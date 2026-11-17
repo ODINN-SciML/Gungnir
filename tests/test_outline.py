@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from gungnir.outline import outline_date_to_gdir, rgi_date_to_decimal_year
+from gungnir.dates import rgi_date_to_decimal_year
+from gungnir.outline import outline_date_to_gdir
 
 
 class FakeGdir:

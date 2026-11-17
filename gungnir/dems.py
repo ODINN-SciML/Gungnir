@@ -14,6 +14,8 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from oggm import utils
 
+from gungnir.dates import decimal_year
+
 log = logging.getLogger(__name__)
 
 # Public mirror of the Copernicus GLO-90 DEM. Each tile has its own folder with the DEM, the
@@ -21,13 +23,6 @@ log = logging.getLogger(__name__)
 _copdem90_url = "https://copernicus-dem-90m.s3.amazonaws.com/"
 
 _kml = "{http://www.opengis.net/kml/2.2}"
-
-
-def decimal_year(date):
-    """Date as a decimal year, e.g. 16 February 2000 -> 2000.126."""
-    start = datetime(date.year, 1, 1)
-    length = datetime(date.year + 1, 1, 1) - start
-    return date.year + (date - start) / length
 
 
 # NASADEM is the SRTM mission, 11 to 22 February 2000
